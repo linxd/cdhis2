@@ -115,7 +115,7 @@ DHIS2 是一个**高度灵活、可配置的信息系统平台**，支持：
   （上游项目：[https://jira.dhis2.org）](https://jira.dhis2.org）)
 
 * 官方文档门户：
-  [https://docs.dhis2.org](https://docs.dhis2.org)
+  [https://docs.dhis2.org/zh/home.html](https://docs.dhis2.org/zh/home.html)
 
 * 官方发行版本（WAR 包）：
   [https://releases.dhis2.org](https://releases.dhis2.org)
