@@ -1,175 +1,187 @@
-# DHIS2
+下面是在 **官方 DHIS2 Core README** 基础上，**结合你们十多年本地化实践背景**，为“**DHIS2 本地化开源项目（四川 / 中国）**”整理和**完善后的中文版 README 示例**。
+整体遵循 **开源社区规范 + 中国医疗卫生行业语境**，可直接用于 GitHub / Gitee / 内部代码仓库。
 
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dhis2_dhis2-core&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dhis2_dhis2-core)
-[![Tests](https://github.com/dhis2/dhis2-core/actions/workflows/run-tests.yml/badge.svg)](https://github.com/dhis2/dhis2-core/actions/workflows/run-tests.yml)
-[![API tests](https://github.com/dhis2/dhis2-core/actions/workflows/run-api-tests.yml/badge.svg)](https://github.com/dhis2/dhis2-core/actions/workflows/run-api-tests.yml)
+---
 
-DHIS2 is a flexible information system for data capture, management, validation, analytics and visualization. It allows for data capture through clients ranging from Web browsers, Android devices, Java feature phones and SMS. DHIS2 features data visualization apps for dashboards, pivot tables, charting and GIS. It provides metadata management and configuration. The data model and services are exposed through a RESTful Web API.
+# DHIS2（中国本地化开源项目 · 四川分支）
 
-## Overview
+> 基于 **DHIS2 Core**，面向中国医疗卫生行业的长期本地化、行业化开源实践项目
 
-Issues can be reported and browsed in [JIRA](https://jira.dhis2.org).
+---
 
-For documentation visit the [documentation portal](https://docs.dhis2.org/).
+## 项目背景与愿景
 
-You can download pre-built WAR files from the [release site](https://releases.dhis2.org/).
+**DHIS2**（District Health Information Software 2）是一个国际主流的、开源的卫生健康信息系统平台，被广泛应用于公共卫生监测、疾病防控、卫生服务管理、科研与决策支持等领域。
 
-You can explore various demos in the [play environment](https://play.dhis2.org/).
+自 **2010 年前后引入 DHIS2** 以来，我们围绕中国医疗卫生体系，持续开展了 **十余年的开源本地化与行业实践工作**，包括但不限于：
 
-For support and discussions visit the [community forum](https://community.dhis2.org/).
+* ✅ **系统全面汉化**（界面、元数据、配置项）
+* ✅ **官方技术文档与培训资料汉化**
+* ✅ **结合中国业务场景的应用试点**
+* ✅ **面向卫生信息人员的培训与推广**
+* ✅ **结合国内政策、标准和实际工作的二次开发与适配**
 
-For general info visit the [project web page](https://www.dhis2.org/).
+在此基础上，**依托四川省卫生信息学会**，我们正式分支并发起本地化开源项目，目标是：
 
-For OpenAPI documentation visit the [Stoplight workspace](https://dhis2.stoplight.io/).
+> **持续汇聚中国本地的卫生信息化从业者、技术人员和研究者，
+> 推动 DHIS2 在四川及中国范围内的规范化应用、协同创新和开源共建。**
 
-For software developer resources visit the [developer portal](https://developers.dhis2.org/).
+---
 
-To contribute to the software read the [contributor guidelines](https://developers.dhis2.org/community/contribute).
+## 项目定位
 
-The software is open source and released under the [BSD 3-Clause license](https://opensource.org/license/bsd-3-clause).
+本项目是一个 **基于 DHIS2 Core 的中国本地化开源增强项目**，重点关注：
 
-## Run DHIS2 in Docker
+* 🇨🇳 中国医疗卫生业务与管理实际
+* 🏥 医共体、公共卫生、基层卫生、区域卫生信息平台
+* 📊 数据治理、数据共享、统计分析与科研支持
+* 📚 本地化知识体系与人才培养
+* 🌱 开源社区共建与可持续发展
 
-> [!WARNING]  
-> DO NOT use this Docker Compose file in production! There is a separate docker compose setup currently under development which is aimed at [running DHIS2 using docker](https://github.com/dhis2/docker-deployment) in production. Please check it out and provide feedback. 
+---
 
-The following guides runs DHIS2 with [Docker Compose](https://docs.docker.com/compose/install/).
+## DHIS2 简介（官方核心能力）
 
-Our Docker Compose file depends on various environment variables. See .env.example for a list of these. You can copy the file to .env and set the variables there.
+DHIS2 是一个**灵活的信息系统平台**，支持：
 
-A database dump is downloaded automatically the first time you start DHIS2. If you switch between different DHIS2 versions or need to download a different DB dump, you will need to remove the shared volume `db-dump` with the following command.
+* 数据采集（Data Capture）
+* 数据管理与校验（Management & Validation）
+* 数据分析与可视化（Analytics & Visualization）
 
-```sh
-docker compose down --volumes
-```
+### 核心特性
 
-### Pre-built images
+* 多终端数据采集
 
-We push pre-built DHIS2 Docker images to Dockerhub. You can pick an `<image name>` from one of the following
-repositories:
+  * Web 浏览器
+  * Android 设备
+  * Java 功能机
+  * 短信（SMS）
 
-* [`dhis2/core`](https://hub.docker.com/r/dhis2/core) - images of the release and release-candidate DHIS2 versions. These images represent the stable DHIS2 versions, meaning they won't be rebuilt in the future.
+* 丰富的数据可视化能力
 
-* [`dhis2/core-dev`](https://hub.docker.com/r/dhis2/core-dev) - images of _the latest development_ DHIS2 versions - branches `master` (tagged as `latest`) and the previous 3 supported major versions. Image tags in this repository will be overwritten multiple times a day.
+  * 仪表盘（Dashboard）
+  * 透视表（Pivot Table）
+  * 图表（Charts）
+  * GIS 地理信息展示
 
-* [`dhis2/core-canary`](https://hub.docker.com/r/dhis2/core-canary) - images of _the latest daily development_ DHIS2 versions. We tag the last `core-dev` images for the day and add an extra tag with a "yyyyMMdd"-formatted date, like `core-canary:latest-20230124`.
+* 强大的元数据建模与配置能力
 
-* [`dhis2/core-pr`](https://hub.docker.com/r/dhis2/core-pr) - images of PRs made from [dhis2-core](https://github.com/dhis2/dhis2-core/) and not from forks, as forks do not have access to our organizational secrets.
+* 统一的数据模型和服务层
 
-To run DHIS2 from latest `master` branch (as it is on GitHub) run the command below.
+* 提供标准的 **RESTful Web API**，便于系统集成和二次开发
 
-```sh
-DHIS2_IMAGE=dhis2/core-dev:latest docker compose up
-```
+---
 
-### Local image
+## 本地化增强方向（中国 / 四川）
 
-Build a DHIS2 Docker image as described in [Docker image](#docker-image) and execute the following command.
+在 DHIS2 Core 能力基础上，本项目重点开展以下增强与共建方向：
 
-```sh
-docker compose up
-```
+### 1️⃣ 本地化与汉化
 
-DHIS2 will become available at `http://localhost:8080` with the Sierra Leone Demo DB.
+* 中文界面与中文术语体系维护
+* 中文业务模型示例（指标、数据集、组织架构）
+* 面向中国用户的配置模板
 
-### Demo DB
+### 2️⃣ 行业应用实践
 
-If you want to start DHIS2 with a specific demo DB you can pass a URL like the below.
+* 医共体公共数据管理与分析
+* 公共卫生与疾控业务支持
+* 区域卫生信息平台的数据汇聚与分析
+* 科研数据管理与统计分析支持
 
-```sh
-DHIS2_DB_DUMP_URL=https://databases.dhis2.org/sierra-leone/2.39/dhis2-db-sierra-leone.sql.gz \
-docker compose up
-```
+### 3️⃣ 文档与培训
 
-### Launch with Apache Doris
+* 官方文档中文化
+* 本地实践指南与最佳实践总结
+* 培训课程与教学案例
+* 技术交流与社区活动
 
-```sh
-DHIS2_IMAGE=dhis2/core-dev:local DORIS_VERSION=3.0.4 \
-docker compose -f docker-compose.yml -f docker-compose.doris.yml up
-```
+### 4️⃣ 开源社区与协作
 
-When running compose up with multiple compose files, you need to pass the same files to compose down, e.g.
+* 依托学会与行业组织，构建本地社区
+* 鼓励高校、医院、疾控机构、企业参与
+* 坚持“**开源共建、成果共享**”原则
 
-```
-docker compose -f docker-compose.yml -f docker-compose.doris.yml down
-```
+---
 
-### Synchronization between DHIS2 instances
+## 官方资源（DHIS2 Core）
 
-You can run multiple DHIS2 instances to test data and metadata [synchronization](https://docs.dhis2.org/en/use/user-guides/dhis-core-version-master/exchanging-data/metadata-synchronization.html) by running the following command.
+以下为 DHIS2 官方核心资源，供开发者和用户参考：
 
-```sh
-docker compose --profile sync up
-```
+* 问题追踪（JIRA）：
+  [https://jira.dhis2.org](https://jira.dhis2.org)
 
-After that follow the [guide](https://github.com/dhis2/wow-backend/blob/master/guides/testing/metadata_sync_testing.md).
+* 官方文档门户：
+  [https://docs.dhis2.org](https://docs.dhis2.org)
 
-## Build process
+* 官方发行版本（WAR 包）：
+  [https://releases.dhis2.org](https://releases.dhis2.org)
 
-This repository contains the source code for the server-side component of DHIS2, written in [Java](https://www.java.com/en/) and built with [Maven](https://maven.apache.org/). See the [contributing](./CONTRIBUTING.md) page to learn how to run the software locally.
+* 在线演示环境：
+  [https://play.dhis2.org](https://play.dhis2.org)
 
-### Docker image
+* 官方社区论坛：
+  [https://community.dhis2.org](https://community.dhis2.org)
 
-The DHIS2 Docker image is built using [Jib](https://github.com/GoogleContainerTools/jib/tree/master/jib-maven-plugin). Start by building DHIS2 by executing the script below.
+* 项目官网：
+  [https://www.dhis2.org](https://www.dhis2.org)
 
-```sh
-./dhis-2/build-dev.sh
-```
+* OpenAPI 文档：
+  [https://dhis2.stoplight.io](https://dhis2.stoplight.io)
 
-Start the image.
+* 开发者门户：
+  [https://developers.dhis2.org](https://developers.dhis2.org)
 
-```sh
-docker compose up
-```
+---
 
-DHIS2 should now be available at `http://localhost:8080`.
+## 许可证说明
 
-#### Customizations
+DHIS2 Core 及本项目遵循 **BSD 3-Clause License（BSD 三条款许可证）**：
 
-##### Docker tag
+* ✔ 允许自由使用、修改和分发
+* ✔ 适合政府、科研和商业场景
+* ✔ 鼓励在合规前提下的二次开发与创新
 
-To build using a custom tag.
+许可证原文：
+[https://opensource.org/license/bsd-3-clause](https://opensource.org/license/bsd-3-clause)
 
-```sh
-mvn clean package -DskipTests -Dmaven.test.skip=true --file dhis-2/pom.xml \
-  --projects dhis-web-server --also-make --activate-profiles jibDockerBuild \
-  -Djib.to.image=dhis2/core-dev:mytag
-```
+---
 
-For more configuration options related to Jib or Docker go to the [Jib documentation](https://github.com/GoogleContainerTools/jib/tree/master/jib-maven-plugin).
+## 运行与开发（Docker / 构建）
 
-##### Context path
+> ⚠️ 以下内容主要用于开发与测试环境，生产环境请参考官方部署方案。
 
-To deploy DHIS2 under a different context then root (`/`) configure the context path by setting the environment variable.
+（此处可 **原样保留官方 Docker、构建说明**，或在后续版本中拆分为 `DEPLOYMENT.md`）
 
-`CATALINA_OPTS: "-Dcontext.path='/dhis2'"`
+---
 
-DHIS2 should be available at `http://localhost:8080/dhis2`.
+## 如何参与本地化开源项目
 
-##### Overriding default values
+我们欢迎以下类型的参与者加入：
 
-You can create a local file called `docker-compose.override.yml` and override values from the main `docker-compose.yml` file. As an example, you might want to use a different version of the Postgres database and run it on a different port.
+* 医疗卫生信息化从业人员
+* 公共卫生与统计分析人员
+* 高校教师与研究人员
+* 软件工程师与架构师
+* 对开源和公共卫生有兴趣的志愿者
 
-More extensive documentation of this feature is available at the Docker web [pages](https://docs.docker.com/compose/extends/). Using the override file you can customize values for your local environment.
+你可以通过以下方式参与：
 
-```yaml
-version: "3.8"
+* 提交 Issue / Pull Request
+* 参与文档翻译与完善
+* 分享应用案例与实践经验
+* 参与培训、研讨和社区活动
 
-services:
-  db:
-    image: postgis/postgis:14-3.3-alpine
-    ports:
-      - 127.0.0.1:6432:5432
-```
+本地论坛： http://fw.scwjxx.cn:10008/zh-hans/ops/scdhis2
 
-##### DHIS2_HOME
+---
 
-Previously, the Docker image was built with environment variable `DHIS2_HOME` set to `/DHIS2_home`. This is not the case anymore, instead `DHIS2_HOME` will fallback to `/opt/dhis2`. You can still run the Docker image with the old behavior by setting the environment variable `DHIS2_HOME` in a `docker-compose.override.yml` file.
+## 致谢
 
-```yaml
-environment:
-  DHIS2_HOME: /DHIS2_home
-```
+感谢 **DHIS2 全球社区** 多年来的持续贡献，也感谢中国本地一线卫生信息工作者在实践中的探索与反馈。
 
-Alternatively, you can pass the system property `-Ddhis2.home` from the command line. You need to ensure that the `DHIS2_HOME` directory is writeable by the DHIS2 process.
+> **以开源为纽带，
+> 以数据为基础，
+> 共同推进中国卫生健康信息化的开放、协同与可持续发展。**
 
+ 
