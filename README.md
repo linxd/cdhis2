@@ -1,8 +1,8 @@
  
 
-# CDHIS2（dhis2中国本地化开源项目）
+# CDHIS2（dhis2中国本地化项目）
 
-> 基于 **DHIS2 Core**，面向中国医疗卫生行业的长期本地化、行业化开源实践项目
+> 基于 **DHIS2 Core**，面向中国医疗卫生行业的长期(超过10年）本地化、行业化开源实践项目
 > China-localized DHIS2 Open Source Initiative for Health Information Systems
 
 ---
